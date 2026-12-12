@@ -1,53 +1,42 @@
 """Helper for Day05 puzzle."""
 
-from functools import reduce
 from itertools import product
 from pathlib import Path
 
 from solutions.day05.fancy_microwave import FancyMicrowave
 
 
-def generate_variations(data: list) -> list:
+def generate_instruction_sequences(data: list[str]) -> list[str]:
+    """Generate variations of one to three elements, allowing repetitions."""
+    return [
+        "".join(variation)
+        for size in range(1, 4)
+        for variation in product(data, repeat=size)
+    ]
+
+
+def read_instruction_sequences(filepath: Path) -> list[str]:
     """"""
-    variations1 = list(product(data, repeat=1))
-    variations2 = list(product(data, repeat=2))
-    variations3 = list(product(data, repeat=3))
-    variations = variations1 + variations2 + variations3
-
-    output = []
-    for element in variations:
-        output.append("".join(element))
-    return output
+    return filepath.read_text(encoding="UTF-8").splitlines()
 
 
-def read_variations(filepath: Path) -> list[str]:
+def evaluate_instruction_sequences(instruction_sequences: list[str]) -> list[int]:
+    microwave = FancyMicrowave()
+
+    reachable_values: list[str] = []
+
+    for variation in instruction_sequences:
+        microwave.execute_sequence(variation)
+        reachable_values.append(microwave.display_value)
+
+    return reachable_values
+
+
+def get_unique_reachable_values(values: list[int]) -> set[int]:
     """"""
-    return filepath.read_text().splitlines()
+    return set(values)
 
 
-def calculate_variation_values(variations: list[str]) -> tuple[list[int], list[str]]:
-    my_microwave = FancyMicrowave()
-
-    readable_instructions: list[str] = []
-    reachable_numbers: list[str] = []
-
-    for variation in variations:
-        my_microwave.process_buttons(variation)
-        reachable_numbers.append(f"{my_microwave.numeric_value}")
-        readable_instructions.append(f"{my_microwave.numeric_value}: {variation}")
-
-    return reachable_numbers, readable_instructions
-
-
-def reduce_unique_numbers(numbers_list: list[int]) -> list[int]:
+def sum_reachable_values(values: set[int]) -> int:
     """"""
-    unique_list = list(dict.fromkeys(int(n) for n in numbers_list))
-    return unique_list
-
-
-def sum_numbers(numbers: list[int]) -> int:
-    """"""
-    from operator import add
-
-    result = reduce(add, numbers)
-    return result
+    return sum(values)
