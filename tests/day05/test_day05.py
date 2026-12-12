@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from helpers.files import write_lines
+from solutions.day05.day05 import part1
 from solutions.day05.fancy_microwave import FancyMicrowave
 from solutions.day05.helper import generate_variations, reduce_unique_numbers, sum_numbers
 
@@ -86,7 +87,7 @@ def test_generate_results(input_path: Path, output_prefix: str) -> None:
     [
         (Path(EXAMPLES_PATH / "processed" / "subset01_reachable_numbers.txt"), 4268),
         (Path(EXAMPLES_PATH / "processed" / "example01_reachable_numbers.txt"), 4268),
-        (Path(EXAMPLES_PATH / "processed" / "input_reachable_numbers.txt"), 0),
+        (Path(EXAMPLES_PATH / "processed" / "input_reachable_numbers.txt"), 17676),
     ],
 )
 def test_reachable_numbers(input_path: Path, expected: int) -> None:
@@ -96,3 +97,16 @@ def test_reachable_numbers(input_path: Path, expected: int) -> None:
     result = sum_numbers(unique_numbers)
 
     assert result == expected
+
+
+@pytest.mark.parametrize(
+    ("input_path", "expected"),
+    [
+        (Path(EXAMPLES_PATH / "example01.txt"), 4268),
+        (Path(INPUTS_PATH / "day05.txt"), 17676),
+    ],
+)
+def test_part1(input_path: Path, expected: int) -> None:
+    """"""
+    data: list[str] = input_path.read_text(encoding="UTF-8").splitlines()
+    assert part1(data) == expected
