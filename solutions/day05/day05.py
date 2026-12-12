@@ -2,18 +2,18 @@
 
 from pathlib import Path
 
-from solutions.day05.helper import calculate_variation_values, generate_variations, reduce_unique_numbers, sum_numbers
+from solutions.day05.helper import evaluate_instruction_sequences, generate_instruction_sequences, get_unique_reachable_values, sum_reachable_values
 
 
 PUZZLE_PATH = Path("./inputs/day05.txt")
 
 
 def part1(data: list[str]) -> int:
-    variations = generate_variations(data)
-    reachable_numbers, _ = calculate_variation_values(variations)
+    instruction_sequences = generate_instruction_sequences(data)
+    reachable_values = evaluate_instruction_sequences(instruction_sequences)
 
-    unique_numbers = reduce_unique_numbers(reachable_numbers)
-    result = sum_numbers(unique_numbers)
+    unique_reachable_values = get_unique_reachable_values(reachable_values)
+    result = sum_reachable_values(unique_reachable_values)
 
     return result
 
