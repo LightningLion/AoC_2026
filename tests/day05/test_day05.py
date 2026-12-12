@@ -3,8 +3,8 @@ from pathlib import Path
 import pytest
 
 from helpers.files import write_lines
-from solutions.day05.helper import generate_variations
 from solutions.day05.fancy_microwave import FancyMicrowave
+from solutions.day05.helper import generate_variations, reduce_unique_numbers, sum_numbers
 
 INPUTS_PATH = Path("./inputs")
 PROCESSED_PATH = Path("./inputs/processed/day05")
@@ -45,7 +45,7 @@ def test_generate_variations(input_path: Path, output_path: Path, expected: int)
         ("[9][3][9->7]", 73),
         ("[9][9][bksp]", 9),
         ("[9][bksp]", 0),
-        ("[bksp][bksp][bksp]", 0)
+        ("[bksp][bksp][bksp]", 0),
     ],
 )
 def test_fancymicrowave_process_buttons(instruction: str, expected: int) -> None:
@@ -79,3 +79,20 @@ def test_generate_results(input_path: Path, output_prefix: str) -> None:
 
     write_lines(list_lines, Path(EXAMPLES_PATH / "processed" / f"{output_prefix}_readable_format.txt"))
     write_lines(reachable_numbers, Path(EXAMPLES_PATH / "processed" / f"{output_prefix}_reachable_numbers.txt"))
+
+
+@pytest.mark.parametrize(
+    ("input_path", "expected"),
+    [
+        (Path(EXAMPLES_PATH / "processed" / "subset01_reachable_numbers.txt"), 4268),
+        (Path(EXAMPLES_PATH / "processed" / "example01_reachable_numbers.txt"), 4268),
+        (Path(EXAMPLES_PATH / "processed" / "input_reachable_numbers.txt"), 0),
+    ],
+)
+def test_reachable_numbers(input_path: Path, expected: int) -> None:
+    """"""
+    reachable_numbers = input_path.read_text().splitlines()
+    unique_numbers = reduce_unique_numbers(reachable_numbers)
+    result = sum_numbers(unique_numbers)
+
+    assert result == expected
