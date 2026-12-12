@@ -223,3 +223,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 playground.py
+
+# Ignore generated files
+inputs/processed
+tests/*/examples/processed
