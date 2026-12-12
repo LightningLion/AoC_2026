@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from solutions.day05.helper import generate_variations
+from solutions.day05.fancy_microwave import FancyMicrowave
 
 INPUTS_PATH = Path("./inputs")
 PROCESSED_PATH = Path("./inputs/processed/day05")
@@ -30,3 +31,24 @@ def test_generate_variations(input_path: Path, output_path: Path, expected: int)
     variations = generate_variations(data)
 
     assert len(variations) == expected
+
+
+@pytest.mark.parametrize(
+    ("instruction", "expected"),
+    [
+        ("[1]", 1),
+        ("[1][2][3]", 123),
+        ("[9][*9]", 81),
+        ("[9][9][/2]", 49),
+        ("[9][*9][oct]", 121),
+        ("[9][3][9->7]", 73),
+        ("[9][9][bksp]", 9),
+        ("[9][bksp]", 0),
+        ("[bksp][bksp][bksp]", 0)
+    ],
+)
+def test_fancymicrowave_process_buttons(instruction: str, expected: int) -> None:
+    """Test all possible types of instructions, with different number values."""
+    my_microwave = FancyMicrowave()
+    my_microwave.process_buttons(instruction)
+    assert my_microwave.numeric_value == expected
