@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from helpers.files import write_lines
 from solutions.day05.helper import generate_variations
 from solutions.day05.fancy_microwave import FancyMicrowave
 
@@ -52,3 +53,29 @@ def test_fancymicrowave_process_buttons(instruction: str, expected: int) -> None
     my_microwave = FancyMicrowave()
     my_microwave.process_buttons(instruction)
     assert my_microwave.numeric_value == expected
+
+
+@pytest.mark.parametrize(
+    ("input_path", "output_prefix"),
+    [
+        ((EXAMPLES_PATH / "processed" / "subset01_variations.txt"), "subset01"),
+        ((EXAMPLES_PATH / "processed" / "example01_variations.txt"), "example01"),
+        ((PROCESSED_PATH / "input_variations.txt"), "input"),
+    ],
+)
+def test_generate_results(input_path: Path, output_prefix: str) -> None:
+    """"""
+    my_microwave = FancyMicrowave()
+
+    data: list[str] = input_path.read_text().splitlines()
+
+    list_lines: list[str] = []
+    reachable_numbers: list[str] = []
+
+    for instruction in data:
+        my_microwave.process_buttons(instruction)
+        list_lines.append(f"{my_microwave.numeric_value}: {instruction}")
+        reachable_numbers.append(f"{my_microwave.numeric_value}")
+
+    write_lines(list_lines, Path(EXAMPLES_PATH / "processed" / f"{output_prefix}_readable_format.txt"))
+    write_lines(reachable_numbers, Path(EXAMPLES_PATH / "processed" / f"{output_prefix}_reachable_numbers.txt"))
