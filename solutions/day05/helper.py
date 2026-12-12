@@ -1,7 +1,10 @@
 """Helper for Day05 puzzle."""
 
+from functools import reduce
 from itertools import product
 from pathlib import Path
+
+from solutions.day05.fancy_microwave import FancyMicrowave
 
 
 def generate_variations(data: list) -> list:
@@ -20,3 +23,31 @@ def generate_variations(data: list) -> list:
 def read_variations(filepath: Path) -> list[str]:
     """"""
     return filepath.read_text().splitlines()
+
+
+def calculate_variation_values(variations: list[str]) -> tuple[list[int], list[str]]:
+    my_microwave = FancyMicrowave()
+
+    readable_instructions: list[str] = []
+    reachable_numbers: list[str] = []
+
+    for variation in variations:
+        my_microwave.process_buttons(variation)
+        reachable_numbers.append(f"{my_microwave.numeric_value}")
+        readable_instructions.append(f"{my_microwave.numeric_value}: {variation}")
+
+    return reachable_numbers, readable_instructions
+
+
+def reduce_unique_numbers(numbers_list: list[int]) -> list[int]:
+    """"""
+    unique_list = list(dict.fromkeys(int(n) for n in numbers_list))
+    return unique_list
+
+
+def sum_numbers(numbers: list[int]) -> int:
+    """"""
+    from operator import add
+
+    result = reduce(add, numbers)
+    return result
