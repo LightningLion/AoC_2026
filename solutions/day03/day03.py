@@ -31,11 +31,7 @@ def poor_performance(forest_map: list, tree: str) -> int:
             # Once in a tree search for the next one in the row
             max_size = min(rows - i, cols - j)
             for k in range(1, max_size):
-                if (
-                    forest_map[i][j + k] == tree
-                    and forest_map[i + k][j] == tree
-                    and forest_map[i + k][j + k] == tree
-                ):
+                if forest_map[i][j + k] == tree and forest_map[i + k][j] == tree and forest_map[i + k][j + k] == tree:
                     square_count += 1
 
     return square_count
@@ -78,17 +74,13 @@ def find_squares_from_tree_in_row(
     return found_squares
 
 
-def find_squares_for_row(
-    forest_map: list, initial_row: int, found_trees: list, tree: str
-) -> int:
+def find_squares_for_row(forest_map: list, initial_row: int, found_trees: list, tree: str) -> int:
     """Find all specific squares from a row."""
     found_squares = 0
 
     # For each tree in the row (minus the last one)
     for t in found_trees[:-1]:
-        found_squares += find_squares_from_tree_in_row(
-            forest_map, initial_row, t, found_trees, tree
-        )
+        found_squares += find_squares_from_tree_in_row(forest_map, initial_row, t, found_trees, tree)
 
     return found_squares
 

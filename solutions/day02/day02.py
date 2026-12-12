@@ -45,9 +45,7 @@ def part2(program: str) -> None:
 
     counts = Counter(program)
 
-    optimized_program = "".join(
-        waypoint * counts[waypoint] for waypoint in MAX_DISTANCE_ORDER
-    )
+    optimized_program = "".join(waypoint * counts[waypoint] for waypoint in MAX_DISTANCE_ORDER)
 
     distance_travelled = calculate_distance(optimized_program)
 

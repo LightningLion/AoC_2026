@@ -40,12 +40,8 @@ def main() -> None:
     lines = PUZZLE_PATH.read_text().splitlines()
     containers = count_containers(lines)
 
-    print(
-        f"[Part 1] Multiplication of the ID's of top 3 appearing containers: {part1(containers)}"
-    )
-    print(
-        f"[Part 2] Multiplication of the ID's of bottom 3 appearing containers: {part2(containers)}"
-    )
+    print(f"[Part 1] Multiplication of the ID's of top 3 appearing containers: {part1(containers)}")
+    print(f"[Part 2] Multiplication of the ID's of bottom 3 appearing containers: {part2(containers)}")
 
 
 if __name__ == "__main__":
