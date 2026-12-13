@@ -40,3 +40,16 @@ def get_unique_reachable_values(values: list[int]) -> set[int]:
 def sum_reachable_values(values: set[int]) -> int:
     """"""
     return sum(values)
+
+
+def get_next_reachable_values(initial_value: int, operations: list[str]) -> set[int]:
+    """"""
+    reachable_values: set[int] = set()
+
+    for operation in operations:
+        microwave = FancyMicrowave(initial_value)
+        microwave.press_button(operation)
+        if microwave.display_value <= 9999:
+            reachable_values.add(microwave.display_value)
+
+    return reachable_values
