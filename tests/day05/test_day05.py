@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from solutions.day05.day05 import part1
+from solutions.day05.day05 import part1, part2
 from solutions.day05.fancy_microwave import FancyMicrowave
 from solutions.day05.helper import generate_instruction_sequences
 
@@ -28,8 +28,8 @@ def test_generate_variations(input_path: Path, expected: int) -> None:
     For example01 (6 buttons) that's: 6 + 6^2 + 6^3 = 256
     For input (9 buttons) that's: 9 + 9^2 + 9^3 = 9 + 81 + 729
     """
-    data: list[str] = input_path.read_text(encoding="UTF-8").splitlines()
-    instruction_sequences = generate_instruction_sequences(data)
+    available_buttons: list[str] = input_path.read_text(encoding="UTF-8").splitlines()
+    instruction_sequences = generate_instruction_sequences(available_buttons)
 
     assert len(instruction_sequences) == expected
 
@@ -64,5 +64,18 @@ def test_fancymicrowave_process_buttons(instruction: str, expected: int) -> None
 )
 def test_part1(input_path: Path, expected: int) -> None:
     """"""
-    data: list[str] = input_path.read_text(encoding="UTF-8").splitlines()
-    assert part1(data) == expected
+    available_buttons: list[str] = input_path.read_text(encoding="UTF-8").splitlines()
+    assert part1(available_buttons) == expected
+
+
+@pytest.mark.parametrize(
+    ("input_path", "expected"),
+    [
+        (Path(EXAMPLES_PATH / "example01.txt"), 35332647),
+        (Path(INPUTS_PATH / "day05.txt"), 40180768),
+    ],
+)
+def test_part2(input_path: Path, expected: int) -> None:
+    """"""
+    available_buttons: list[str] = input_path.read_text(encoding="UTF-8").splitlines()
+    assert part2(available_buttons) == expected

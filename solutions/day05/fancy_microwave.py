@@ -22,11 +22,18 @@ class FancyMicrowave:
     def __init__(self):
         self.display_value: int = 0  # Screen initial display
 
+    def __init__(self, value: int):
+        """Initialize the object with the provided value."""
+        self.display_value = value
+
     def reset(self) -> None:
         """
         Reset the numeric value back to 0.
         """
         self.display_value = 0
+
+    def set_value(self, value: int) -> None:
+        self.display_value = value
 
     def append_digit(self, number: int) -> None:
         """
