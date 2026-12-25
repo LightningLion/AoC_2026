@@ -1,19 +1,33 @@
 from pathlib import Path
 
+import pytest
+
 from solutions.day01.day01 import count_containers, part1, part2
 
-EXAMPLE_PATH = Path(__file__).parent / "example.txt"
+EXAMPLES_PATH = Path(__file__).parent / "examples"
 
 
-def test_part1_example():
-    lines = EXAMPLE_PATH.read_text().splitlines()
+@pytest.mark.parametrize(
+    ("input_path", "expected_result"),
+    [
+        (Path(EXAMPLES_PATH / "example.txt"), 186276),
+    ],
+)
+def test_part1(input_path: Path, expected_result: int):
+    lines = input_path.read_text().splitlines()
     containers = count_containers(lines)
 
-    assert part1(containers) == 186276
+    assert part1(containers) == expected_result
 
 
-def test_part2_example():
-    lines = EXAMPLE_PATH.read_text().splitlines()
+@pytest.mark.parametrize(
+    ("input_path", "expected_result"),
+    [
+        (Path(EXAMPLES_PATH / "example.txt"), 193050),
+    ],
+)
+def test_part2(input_path: Path, expected_result: int):
+    lines = input_path.read_text().splitlines()
     containers = count_containers(lines)
 
-    assert part2(containers) == 193050
+    assert part2(containers) == expected_result
