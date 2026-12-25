@@ -24,12 +24,9 @@ def calculate_distance(program: str) -> int:
     return current_position
 
 
-def part1(program: str) -> None:
+def part1(program: str) -> int:
     """Run the program."""
-
-    distance_travelled = calculate_distance(program)
-    print("Part 1")
-    print(f"Distance travelled: {distance_travelled}")
+    return calculate_distance(program)
 
 
 def part2(program: str) -> None:
@@ -47,19 +44,20 @@ def part2(program: str) -> None:
 
     optimized_program = "".join(waypoint * counts[waypoint] for waypoint in MAX_DISTANCE_ORDER)
 
-    distance_travelled = calculate_distance(optimized_program)
-
-    print("Part 2")
-    print(f"Distance travelled: {distance_travelled}")
+    return calculate_distance(optimized_program)
 
 
 def main() -> None:
     """Run puzzle."""
     program = PUZZLE_PATH.read_text().strip()
 
-    part1(program)
+    # Part 1 - Distance travelled
+    distance_travelled = part1(program)
+    print(f"[Day02/Part1] Distance travelled: {distance_travelled}")
 
-    part2(program)
+    # Part 2 - Optmize for max. distance travelled
+    distance_travelled = part2(program)
+    print(f"[Day02/Part2] Optimized distance travelled: {distance_travelled}")
 
 
 if __name__ == "__main__":

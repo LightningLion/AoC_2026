@@ -1,32 +1,37 @@
 from pathlib import Path
 
-from solutions.day02.day02 import calculate_distance
+import pytest
 
-EXAMPLE01_PATH = Path(__file__).parent / "example01.txt"
-EXAMPLE02_PATH = Path(__file__).parent / "example01.txt"
-EXAMPLE03_PATH = Path(__file__).parent / "example01.txt"
-EXAMPLE04_PATH = Path(__file__).parent / "example01.txt"
+from solutions.day02.day02 import calculate_distance, part1, part2
 
-
-def test_part1_example01():
-    program = EXAMPLE01_PATH.read_text().strip()
-    distance_travelled = calculate_distance(program)
-    assert distance_travelled, 16
+EXAMPLES_PATH = Path(__file__).parent / "examples"
 
 
-def test_part1_example02():
-    program = EXAMPLE02_PATH.read_text().strip()
-    distance_travelled = calculate_distance(program)
-    assert distance_travelled, 11
+@pytest.mark.parametrize(
+    ("input_path", "expected_result"),
+    [
+        (Path(EXAMPLES_PATH / "example01.txt"), 16),
+        (Path(EXAMPLES_PATH / "example02.txt"), 11),
+        (Path(EXAMPLES_PATH / "example03.txt"), 30),
+        (Path(EXAMPLES_PATH / "example04.txt"), 35),
+    ],
+)
+def test_part1(input_path: Path, expected_result: int):
+    program = input_path.read_text().strip()
+    distance_travelled = part1(program)
+    assert distance_travelled == expected_result
 
-
-def test_part1_example03():
-    program = EXAMPLE03_PATH.read_text().strip()
-    distance_travelled = calculate_distance(program)
-    assert distance_travelled, 30
-
-
-def test_part1_example04():
-    program = EXAMPLE04_PATH.read_text().strip()
-    distance_travelled = calculate_distance(program)
-    assert distance_travelled, 35
+@pytest.mark.parametrize(
+    ("input_path", "expected_result"),
+    [
+        (Path(EXAMPLES_PATH / "example05.txt"), 32),
+        (Path(EXAMPLES_PATH / "example06.txt"), 33),
+        (Path(EXAMPLES_PATH / "example07.txt"), 55),
+        (Path(EXAMPLES_PATH / "example08.txt"), 103),
+    ],
+)
+def test_part2(input_path: Path, expected_result: int):
+    """Test day02 part2"""
+    program = input_path.read_text().strip()
+    distance_travelled = part2(program)
+    assert distance_travelled == expected_result
