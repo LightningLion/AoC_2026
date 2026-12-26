@@ -46,22 +46,20 @@ class Coordinate:
 
     def __init__(self, name: str, instruction: str):
         self.name = name
-        self.north_value: int | None = None
-        self.west_value: int | None = None
+        self.north: int | None = None
+        self.west: int | None = None
         self.instruction: str = instruction
         self.depends_on: list[str] = []
-        self.located: bool = False
 
     def process_instruction(self, coords_dict: dict[str, Coordinate]):
-        """Process the instrion and try to find the coordinate location values.
+        """Process the instruction and try to find the coordinate location values.
         Returns (True, []) if the coordinate's values are located.
         Returns (False, list[str]) with the list containing the names of the coordinates it depends on.
         returns: bool, list[str]
         """
         if match := REGEX_COORDS.fullmatch(self.instruction):
-            self.north_value = int(match.group(1))
-            self.west_value = int(match.group(2))
-            self.located = True
+            self.north = int(match.group(1))
+            self.west = int(match.group(2))
 
             return self.located, []
 
@@ -85,10 +83,9 @@ class Coordinate:
         """Calculate middle point between two coordinates."""
         if coord1.name in coords_dict and coord2.name in coords_dict:
             if coord1.located and coord2.located:
-                self.north_value = (coord1.north_value + coord2.north_value) // 2
-                self.west_value = (coord1.west_value + coord2.west_value) // 2
+                self.north = (coord1.north + coord2.north) // 2
+                self.west = (coord1.west + coord2.west) // 2
 
-                self.located = True
                 return True, []
 
             self.depends_on = []
@@ -104,13 +101,17 @@ class Coordinate:
     def calculate_from(self, coord1: Coordinate, n_delta: int, w_delta: int):
         """Calculate location with coordinate and displacement."""
         if coord1.located:
-            self.north_value = coord1.north_value + n_delta
-            self.west_value = coord1.west_value + w_delta
+            self.north = coord1.north + n_delta
+            self.west = coord1.west + w_delta
 
-            self.located = True
             return True, []
 
         else:
             self.depends_on = []
             self.depends_on.append(coord1.name)
             return False, self.depends_on
+
+    @property
+    def located(self) -> bool:
+        """Return True if the coordinate position has been resolved."""
+        return (self.north is not None) and (self.west is not None)

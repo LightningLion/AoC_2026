@@ -20,5 +20,5 @@ def test_part1(input_path: Path, expected_north: int, expected_west: int) -> Non
     instructions: list[str] = input_path.read_text(encoding="UTF-8").splitlines()
     result: Coordinate = part1(instructions)
 
-    assert expected_north == result.north_value
-    assert expected_west == result.west_value
+    assert expected_north == result.north
+    assert expected_west == result.west

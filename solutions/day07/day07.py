@@ -28,11 +28,11 @@ def main() -> None:
 
     # Part 1
     result = part1(instructions)
-    print(f"{result.name} is located at: {result.north_value},{result.west_value}.")
+    print(f"{result.name} is located at: {result.north},{result.west}.")
 
     # Part 2
     result = part2(instructions)
-    print(f"{result.name} is located at: {result.north_value},{result.west_value}.")
+    print(f"{result.name} is located at: {result.north},{result.west}.")
 
 
 if __name__ == "__main__":
